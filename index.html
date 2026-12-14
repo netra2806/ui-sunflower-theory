@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sunflower theory.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --transition-speed: 1.6s;
+    --bg-color: #060609;
+    --ivory-paper: #F2E5CC;
+    --terracotta: #B84E1D;
+    --burgundy: #70251F;
+    --text-color: rgba(238, 226, 200, 0.14);
+    --subtitle-color: rgba(238, 226, 200, 0.52);
+    --pill-bg: rgba(255, 255, 255, 0.06);
+    --pill-border: rgba(255, 240, 210, 0.16);
+    --pill-text: rgba(245, 236, 218, 0.85);
+  }
+
+  body.day-mode {
+    --bg-color: #F2E5CC;
+    --text-color: rgba(112, 37, 31, 0.0);
+    --subtitle-color: rgba(112, 37, 31, 0.0);
+    --pill-bg: rgba(112, 37, 31, 0.08);
+    --pill-border: rgba(112, 37, 31, 0.22);
+    --pill-text: #4A1C16;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-color);
+    transition: background-color var(--transition-speed) cubic-bezier(0.22, 1, 0.36, 1);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Vintage Paper & Geometric Poster Layer */
+  .poster-backdrop {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity var(--transition-speed) cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body.day-mode .poster-backdrop {
+    opacity: 1;
+  }
+
+  .panel-burgundy {
+    position: absolute;
+    top: 9vh;
+    left: 43%;
+    width: min(38vw, 460px);
+    height: 82vh;
+    background-color: #70251F;
+    box-shadow: 0 24px 60px rgba(72, 24, 15, 0.12);
+  }
+
+  .panel-terracotta {
+    position: absolute;
+    top: 6vh;
+    left: 24%;
+    width: min(44vw, 530px);
+    height: 86vh;
+    background-color: #B84E1D;
+    box-shadow: 12px 20px 50px rgba(60, 20, 10, 0.18);
+  }
+
+  /* Warm Natural Sunlight from Upper-Left */
+  .sunlight-wash {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background: radial-gradient(circle at 16% 12%, rgba(255, 246, 218, 0.44) 0%, rgba(255, 224, 165, 0.13) 44%, rgba(84, 32, 14, 0.10) 100%);
+    opacity: 0;
+    transition: opacity var(--transition-speed) ease;
+  }
+
+  body.day-mode .sunlight-wash {
+    opacity: 1;
+  }
+
+  .paper-grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 8;
+    opacity: 0.06;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  body:not(.day-mode) .paper-grain {
+    opacity: 0.04;
+    mix-blend-mode: screen;
+  }
+
+  /* Night Mode Moon & Ambient Aura */
+  .night-sky {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(circle at 50% 34%, rgba(36, 40, 62, 0.65) 0%, rgba(10, 11, 18, 0.94) 55%, #050508 100%);
+    opacity: 1;
+    transition: opacity var(--transition-speed) cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body.day-mode .night-sky {
+    opacity: 0;
+  }
+
+  .moon-disc {
+    position: absolute;
+    top: 14%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(230px, 30vw, 370px);
+    height: clamp(230px, 30vw, 370px);
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 35%, #FFFDF8 0%, #F4EEDB 48%, #D9CEB4 82%, rgba(217, 206, 180, 0) 100%);
+    box-shadow:
+      0 0 70px 18px rgba(255, 245, 218, 0.24),
+      0 0 160px 55px rgba(212, 185, 130, 0.14);
+    filter: blur(0.6px);
+    transition: transform var(--transition-speed) ease, opacity var(--transition-speed) ease;
+  }
+
+  body.day-mode .moon-disc {
+    opacity: 0;
+    transform: translateX(-50%) translateY(30px) scale(0.92);
+  }
+
+  /* Editorial Night Typography */
+  .theory-typography {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 3;
+    padding: 0 6vw;
+    text-align: center;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 1.3s ease, transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body.day-mode .theory-typography {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  .theory-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 300;
+    font-size: clamp(3.4rem, 10.5vw, 9.5rem);
+    letter-spacing: -0.025em;
+    line-height: 0.92;
+    color: rgba(242, 230, 204, 0.15);
+    text-transform: lowercase;
+  }
+
+  .theory-subtitle {
+    margin-top: 1.4rem;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1rem, 1.7vw, 1.35rem);
+    letter-spacing: 0.04em;
+    color: rgba(242, 230, 204, 0.48);
+  }
+
+  #botanicalCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    display: block;
+  }
+
+  /* Minimalist Mode Toggle Pill */
+  .controls-bar {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 999px;
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: background var(--transition-speed) ease, border-color var(--transition-speed) ease;
+  }
+
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--pill-text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity: 0.65;
+  }
+
+  .mode-btn.active {
+    opacity: 1;
+    background: rgba(242, 229, 204, 0.16);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  }
+
+  body.day-mode .mode-btn.active {
+    background: #70251F;
+    color: #F2E5CC;
+  }
+
+  @media (max-width: 768px) {
+    .panel-terracotta {
+      left: 10%;
+      width: 68vw;
+      height: 82vh;
+      top: 7vh;
+    }
+    .panel-burgundy {
+      left: 34%;
+      width: 56vw;
+      height: 78vh;
+      top: 10vh;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Night Sky & Full Moon -->
+  <div class="night-sky">
+    <div class="moon-disc"></div>
+  </div>
+
+  <!-- Vintage Botanical Poster Panels -->
+  <div class="poster-backdrop" aria-hidden="true">
+    <div class="panel-burgundy"></div>
+    <div class="panel-terracotta"></div>
+  </div>
+  <div class="sunlight-wash" aria-hidden="true"></div>
+
+  <!-- Editorial Typography (Revealed in Night Mode) -->
+  <div class="theory-typography" aria-hidden="true">
+    <h1 class="theory-title">sunflower theory.</h1>
+    <p class="theory-subtitle">when there is no sun, they turn to each other.</p>
+  </div>
+
+  <!-- Main Interactive Botanical Canvas -->
+  <canvas id="botanicalCanvas"></canvas>
+
+  <!-- Vintage Paper Grain -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Day / Night Toggle -->
+  <div class="controls-bar" role="group" aria-label="Theme Switcher">
+    <button id="btnDay" class="mode-btn" type="button">☀ Day</button>
+    <button id="btnNight" class="mode-btn active" type="button">☾ Night</button>
+  </div>
+
+<script>
+(() => {
+  const canvas = document.getElementById('botanicalCanvas');
+  const ctx = canvas.getContext('2d');
+  const btnDay = document.getElementById('btnDay');
+  const btnNight = document.getElementById('btnNight');
+
+  let width = canvas.width = window.innerWidth;
+  let height = canvas.height = window.innerHeight;
+
+  let targetDay = 0;
+  let dayProgress = 0;
+
+  const pointer = { x: width * 0.22, y: height * 0.18, active: false };
+
+  function setMode(isDay) {
+    targetDay = isDay ? 1 : 0;
+    document.body.classList.toggle('day-mode', isDay);
+    btnDay.classList.toggle('active', isDay);
+    btnNight.classList.toggle('active', !isDay);
+  }
+
+  btnDay.addEventListener('click', () => setMode(true));
+  btnNight.addEventListener('click', () => setMode(false));
+
+  window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    pointer.active = true;
+  });
+
+  window.addEventListener('pointerleave', () => {
+    pointer.active = false;
+  });
+
+  function pseudoRandom(seed) {
+    const x = Math.sin(seed * 91.3458) * 47453.5453;
+    return x - Math.floor(x);
+  }
+
+  // Build rich multi-layered petal & Fibonacci spiral seed specs
+  function createDetailedFlowerSpec(petalCount, seedBase) {
+    const petals = [];
+    for (let i = 0; i < petalCount; i++) {
+      const r1 = pseudoRandom(seedBase + i * 1.13);
+      const r2 = pseudoRandom(seedBase + i * 2.71 + 19);
+      const r3 = pseudoRandom(seedBase + i * 4.19 + 47);
+      const r4 = pseudoRandom(seedBase + i * 6.07 + 83);
+      petals.push({
+        angleJitter: (r1 - 0.5) * 0.09,
+        lengthScale: 0.88 + r2 * 0.26,
+        widthScale: 0.90 + r3 * 0.28,
+        edgeWave: (r1 - 0.5) * 0.32,
+        tipPoint: 0.90 + r4 * 0.18,
+        tipCurve: (r3 - 0.5) * 16,
+        creaseOffset: (r2 - 0.5) * 0.24,
+        veinCount: 4 + Math.floor(r4 * 3),
+        highlightStrength: 0.36 + r1 * 0.44,
+        shadowStrength: 0.30 + r2 * 0.40
+      });
+    }
+
+    // Hundreds of raised, shaded seeds in tight golden-angle spiral (580 seeds for prominent dark brown centre)
+    const seeds = [];
+    const totalSeeds = 580;
+    const goldenAngle = 137.508 * (Math.PI / 180);
+    for (let i = 0; i < totalSeeds; i++) {
+      const rNorm = Math.sqrt((i + 0.35) / totalSeeds);
+      const theta = i * goldenAngle;
+      const n1 = pseudoRandom(seedBase * 11 + i * 0.61);
+      const n2 = pseudoRandom(seedBase * 17 + i * 1.37);
+      seeds.push({
+        rNorm,
+        theta,
+        size: 1.2 + rNorm * 1.9 + n1 * 0.45,
+        tone: n2,
+        wobbleR: (n1 - 0.5) * 0.014,
+        wobbleTheta: (n2 - 0.5) * 0.045
+      });
+    }
+
+    return { petals, seeds };
+  }
+
+  const primarySpec = createDetailedFlowerSpec(30, 3.14);
+  const companionSpec = createDetailedFlowerSpec(28, 8.27);
+
+  // Subtle ambient particles (night stars/fireflies & sunlit dust motes)
+  const particles = Array.from({ length: 64 }, (_, i) => ({
+    x: pseudoRandom(i * 5.1 + 1),
+    y: pseudoRandom(i * 7.3 + 2),
+    r: 0.75 + pseudoRandom(i * 3.7 + 3) * 2.1,
+    speedY: 0.00016 + pseudoRandom(i * 2.9 + 4) * 0.00034,
+    phase: pseudoRandom(i * 1.9 + 5) * Math.PI * 2,
+    isStar: i < 28
+  }));
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  // Draw single detailed serrated, veined dark olive-green leaf with central midrib & branching veins
+  function drawDetailedLeaf(ctx, length, leafWidth, angle, seed, isShadow) {
+    ctx.save();
+    ctx.rotate(angle);
+
+    // Petiole stalk connecting stem to leaf blade
+    const bladeStart = length * 0.14;
+    if (!isShadow) {
+      ctx.strokeStyle = '#3B4A25';
+      ctx.lineWidth = Math.max(2.6, leafWidth * 0.052);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(bladeStart * 0.5, -1.5, bladeStart + 3, 0);
+      ctx.stroke();
+    }
+
+    ctx.translate(bladeStart, 0);
+    const bladeLen = length * 0.86;
+    const serrations = 9;
+
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+
+    // Upper serrated margin toward pointed tip
+    for (let i = 1; i <= serrations; i++) {
+      const t = i / serrations;
+      const x = bladeLen * t;
+      const baseEnv = Math.sin(Math.pow(t, 0.64) * Math.PI);
+      const tooth = i < serrations ? (3.0 + pseudoRandom(seed + i * 3) * 2.6) : 0;
+      const y = -(leafWidth * 0.56 * baseEnv + tooth);
+      const midT = t - 0.5 / serrations;
+      const cx = bladeLen * midT;
+      const cy = -(leafWidth * 0.51 * Math.sin(Math.pow(Math.max(0.02, midT), 0.64) * Math.PI));
+      ctx.quadraticCurveTo(cx, cy, x, y);
+    }
+
+    // Tapered pointed tip
+    ctx.lineTo(bladeLen * 1.07, 2.5);
+
+    // Lower serrated margin back to base
+    for (let i = serrations; i >= 1; i--) {
+      const t = i / serrations;
+      const x = bladeLen * t;
+      const baseEnv = Math.sin(Math.pow(t, 0.64) * Math.PI);
+      const tooth = i < serrations ? (3.0 + pseudoRandom(seed + i * 7) * 2.6) : 0;
+      const y = (leafWidth * 0.50 * baseEnv + tooth);
+      const midT = t - 0.5 / serrations;
+      const cx = bladeLen * midT;
+      const cy = (leafWidth * 0.46 * Math.sin(Math.pow(Math.max(0.02, midT), 0.64) * Math.PI));
+      ctx.quadraticCurveTo(cx, cy, x, y);
+    }
+
+    ctx.closePath();
+
+    if (isShadow) {
+      ctx.fillStyle = 'rgba(62, 20, 10, 0.25)';
+      ctx.fill();
+      ctx.restore();
+      return;
+    }
+
+    // Dark olive-green botanical fill
+    const leafGrad = ctx.createLinearGradient(0, -leafWidth * 0.56, bladeLen, leafWidth * 0.56);
+    leafGrad.addColorStop(0.0, '#1F2D15');
+    leafGrad.addColorStop(0.32, '#344622');
+    leafGrad.addColorStop(0.68, '#485E2E');
+    leafGrad.addColorStop(1.0, '#263519');
+    ctx.fillStyle = leafGrad;
+    ctx.fill();
+
+    // Subtle upper-left sunlight highlight along upper blade
+    const hiGrad = ctx.createLinearGradient(0, -leafWidth * 0.56, bladeLen * 0.72, 0);
+    hiGrad.addColorStop(0, 'rgba(176, 192, 104, 0.24)');
+    hiGrad.addColorStop(1, 'rgba(176, 192, 104, 0)');
+    ctx.fillStyle = hiGrad;
+    ctx.fill();
+
+    // Subtle lower shadow & fine surface wrinkles
+    ctx.strokeStyle = 'rgba(18, 28, 12, 0.34)';
+    ctx.lineWidth = 0.9;
+    for (let w = 1; w <= 4; w++) {
+      const wt = w * 0.20;
+      const wx = bladeLen * wt;
+      const wy = leafWidth * 0.22 * Math.sin(wt * Math.PI);
+      ctx.beginPath();
+      ctx.moveTo(wx - 4, wy - 3);
+      ctx.quadraticCurveTo(wx + 6, wy + 2, wx + 14, wy + 8);
+      ctx.stroke();
+    }
+
+    // Prominent central midrib vein
+    const midribGrad = ctx.createLinearGradient(0, 0, bladeLen, 0);
+    midribGrad.addColorStop(0, 'rgba(172, 188, 110, 0.65)');
+    midribGrad.addColorStop(0.7, 'rgba(140, 156, 86, 0.45)');
+    midribGrad.addColorStop(1, 'rgba(110, 126, 68, 0.16)');
+    ctx.strokeStyle = midribGrad;
+    ctx.lineWidth = 1.85;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(bladeLen * 0.52, 2.5, bladeLen * 1.02, 2.4);
+    ctx.stroke();
+
+    // Smaller branching veins
+    ctx.lineWidth = 1.0;
+    for (let v = 1; v <= 6; v++) {
+      const vt = v * 0.14;
+      const vx = bladeLen * vt;
+      const halfSpan = leafWidth * 0.40 * Math.sin(Math.pow(vt, 0.72) * Math.PI);
+      const branchLen = bladeLen * 0.17 * Math.sin(vt * Math.PI);
+
+      // Upper vein
+      ctx.strokeStyle = 'rgba(170, 186, 108, 0.40)';
+      ctx.beginPath();
+      ctx.moveTo(vx, 0.5);
+      ctx.quadraticCurveTo(vx + branchLen * 0.55, -halfSpan * 0.55, vx + branchLen, -halfSpan);
+      ctx.stroke();
+
+      // Lower vein
+      ctx.strokeStyle = 'rgba(124, 140, 76, 0.36)';
+      ctx.beginPath();
+      ctx.moveTo(vx, 1.2);
+      ctx.quadraticCurveTo(vx + branchLen * 0.55, halfSpan * 0.55, vx + branchLen, halfSpan);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  // Draw small unopened sunflower bud on upper-right side
+  function drawUnopenedBud(ctx, scale, time, isShadow) {
+    ctx.save();
+    ctx.scale(scale, scale);
+
+    // Curved side stem connecting from main plant toward upper-right
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(28, -22, 54, -52, 74, -88);
+    ctx.lineCap = 'round';
+    if (isShadow) {
+      ctx.lineWidth = 6.5;
+      ctx.strokeStyle = 'rgba(62, 20, 10, 0.24)';
+      ctx.stroke();
+    } else {
+      const branchGrad = ctx.createLinearGradient(0, 0, 74, -88);
+      branchGrad.addColorStop(0, '#49582D');
+      branchGrad.addColorStop(0.6, '#5A6B37');
+      branchGrad.addColorStop(1, '#435229');
+      ctx.lineWidth = 5.5;
+      ctx.strokeStyle = branchGrad;
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(28, 38, 16, 0.32)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(2, -1);
+      ctx.bezierCurveTo(29, -23, 55, -53, 73, -87);
+      ctx.stroke();
+    }
+
+    ctx.translate(74, -88);
+    ctx.rotate(0.46 + Math.sin(time * 1.35) * 0.035);
+
+    if (isShadow) {
+      ctx.fillStyle = 'rgba(62, 20, 10, 0.26)';
+      ctx.beginPath();
+      ctx.ellipse(0, -16, 15, 25, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      return;
+    }
+
+    // Tiny golden-yellow petals emerging from the top of the bud
+    const emergingTips = [-2.2, -1.1, 0, 1.1, 2.2];
+    emergingTips.forEach((tIdx, idx) => {
+      ctx.save();
+      ctx.translate(tIdx * 3.4, -27);
+      ctx.rotate(tIdx * 0.13);
+      const tipGrad = ctx.createLinearGradient(0, 2, 0, -18);
+      tipGrad.addColorStop(0, '#B85A10');
+      tipGrad.addColorStop(0.55, '#E5961C');
+      tipGrad.addColorStop(1, '#FCE068');
+      ctx.fillStyle = tipGrad;
+      ctx.beginPath();
+      ctx.moveTo(-4.2, 4);
+      ctx.quadraticCurveTo(0, -18 - (idx === 2 ? 3 : 0), 4.2, 4);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // Multiple overlapping pointed green sepals enclosing the oval bud
+    const sepalSpecs = [
+      { ang: -0.52, len: 34, wid: 11, tone: '#2C3B1E' },
+      { ang: 0.52,  len: 33, wid: 11, tone: '#27351A' },
+      { ang: -0.26, len: 36, wid: 12, tone: '#3F5129' },
+      { ang: 0.26,  len: 35, wid: 12, tone: '#384924' },
+      { ang: 0.0,   len: 38, wid: 13, tone: '#516532' }
+    ];
+
+    sepalSpecs.forEach((sep) => {
+      ctx.save();
+      ctx.rotate(sep.ang);
+      const sepGrad = ctx.createLinearGradient(-sep.wid, 6, sep.wid, -sep.len);
+      sepGrad.addColorStop(0, '#233017');
+      sepGrad.addColorStop(0.45, sep.tone);
+      sepGrad.addColorStop(1, '#6C803F');
+      ctx.fillStyle = sepGrad;
+      ctx.beginPath();
+      ctx.moveTo(0, 7);
+      ctx.bezierCurveTo(-sep.wid, -sep.len * 0.35, -sep.wid * 0.72, -sep.len * 0.78, 0, -sep.len);
+      ctx.bezierCurveTo(sep.wid * 0.72, -sep.len * 0.78, sep.wid, -sep.len * 0.35, 0, 7);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(205, 218, 136, 0.28)';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.moveTo(0, 3);
+      ctx.lineTo(0, -sep.len * 0.82);
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    ctx.restore();
+  }
+
+  // Draw oversized sunflower head with large wide golden-yellow petals & big spiral seed centre
+  function drawDetailedFlowerHead(ctx, spec, radius, time, phaseOffset, isShadow) {
+    const petalCount = spec.petals.length;
+
+    // 3 overlapping layers of large, wide, layered & highly detailed golden-yellow petals
+    const layers = [
+      {
+        rotOffset: 0.0,
+        lenFactor: 1.06,
+        widFactor: 1.12,
+        baseColor: '#8B360B',
+        midColor: '#C86812',
+        tipColor: '#E79A20',
+        edgeColor: '#F3B634',
+        alpha: 0.96,
+        overlapShadow: 0.24
+      },
+      {
+        rotOffset: 0.105,
+        lenFactor: 0.97,
+        widFactor: 1.02,
+        baseColor: '#A8480E',
+        midColor: '#E18F18',
+        tipColor: '#F7C434',
+        edgeColor: '#FDE064',
+        alpha: 0.98,
+        overlapShadow: 0.18
+      },
+      {
+        rotOffset: 0.21,
+        lenFactor: 0.85,
+        widFactor: 0.88,
+        baseColor: '#C15B11',
+        midColor: '#F0AA20',
+        tipColor: '#FCD64C',
+        edgeColor: '#FFF08A',
+        alpha: 0.95,
+        overlapShadow: 0.13
+      }
+    ];
+
+    // Significantly larger dark brown centre occupying a substantial portion of the flower head
+    const discRadius = radius * 0.64;
+
+    layers.forEach((layer, lIdx) => {
+      for (let i = 0; i < petalCount; i++) {
+        const p = spec.petals[i];
+        const microMotion = Math.sin(time * 1.65 + i * 0.65 + phaseOffset + lIdx * 0.8) * 0.02;
+        const angle = (i / petalCount) * Math.PI * 2 + layer.rotOffset + p.angleJitter + microMotion;
+
+        const pLen = radius * 1.16 * p.lengthScale * layer.lenFactor;
+        const pWid = radius * 0.30 * p.widthScale * layer.widFactor;
+        const startR = discRadius * 0.84;
+        const tipX = startR + pLen * p.tipPoint;
+        const tipY = p.tipCurve + Math.sin(angle) * 2.5;
+
+        ctx.save();
+        ctx.rotate(angle);
+
+        ctx.beginPath();
+        ctx.moveTo(startR, 0);
+        ctx.bezierCurveTo(
+          startR + pLen * 0.28, -pWid * (0.72 + p.edgeWave * 0.36),
+          startR + pLen * 0.68, -pWid * (0.58 - p.edgeWave * 0.22),
+          tipX, tipY
+        );
+        ctx.bezierCurveTo(
+          startR + pLen * 0.68, pWid * (0.58 + p.edgeWave * 0.22),
+          startR + pLen * 0.28, pWid * (0.72 - p.edgeWave * 0.36),
+          startR, 0
+        );
+        ctx.closePath();
+
+        if (isShadow) {
+          ctx.fillStyle = 'rgba(62, 20, 10, 0.14)';
+          ctx.fill();
+          ctx.restore();
+          continue;
+        }
+
+        const grad = ctx.createLinearGradient(startR, 0, tipX, tipY);
+        grad.addColorStop(0.0, layer.baseColor);
+        grad.addColorStop(0.36, layer.midColor);
+        grad.addColorStop(0.76, layer.tipColor);
+        grad.addColorStop(1.0, layer.edgeColor);
+
+        ctx.globalAlpha = layer.alpha;
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Realistic shadow cast by overlapping petals
+        ctx.fillStyle = `rgba(94, 34, 6, ${layer.overlapShadow * p.shadowStrength})`;
+        ctx.beginPath();
+        ctx.moveTo(startR, 0);
+        ctx.bezierCurveTo(
+          startR + pLen * 0.35, pWid * 0.25,
+          startR + pLen * 0.72, pWid * 0.22,
+          tipX, tipY
+        );
+        ctx.bezierCurveTo(
+          startR + pLen * 0.68, pWid * 0.56,
+          startR + pLen * 0.28, pWid * 0.68,
+          startR, 0
+        );
+        ctx.closePath();
+        ctx.fill();
+
+        // Upper-left sunlight highlight & fold crease along petal
+        const lightFactor = Math.max(0.15, Math.cos(angle - (-2.35)) * 0.5 + 0.5);
+        ctx.strokeStyle = `rgba(255, 245, 175, ${0.24 * p.highlightStrength * lightFactor})`;
+        ctx.lineWidth = 1.15;
+        ctx.beginPath();
+        ctx.moveTo(startR + 4, -pWid * 0.14);
+        ctx.quadraticCurveTo(startR + pLen * 0.52, -pWid * 0.24 + p.creaseOffset * 8, tipX - 5, tipY - 1);
+        ctx.stroke();
+
+        // Fine longitudinal veins & delicate wrinkles
+        for (let v = 0; v < p.veinCount; v++) {
+          const vt = (v / (p.veinCount - 1) - 0.5) * 0.68;
+          ctx.strokeStyle = v % 2 === 0 ? 'rgba(116, 46, 8, 0.24)' : 'rgba(182, 98, 14, 0.20)';
+          ctx.lineWidth = 0.68;
+          ctx.beginPath();
+          ctx.moveTo(startR + 3, vt * pWid * 0.35);
+          ctx.bezierCurveTo(
+            startR + pLen * 0.35, vt * pWid * 0.85 + p.creaseOffset * 6,
+            startR + pLen * 0.72, vt * pWid * 0.52,
+            tipX - 3, tipY + vt * 4
+          );
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+    });
+
+    if (isShadow) {
+      ctx.fillStyle = 'rgba(62, 20, 10, 0.28)';
+      ctx.beginPath();
+      ctx.arc(0, 0, discRadius, 0, Math.PI * 2);
+      ctx.fill();
+      return;
+    }
+
+    ctx.globalAlpha = 1;
+
+    // Outer raised rim shadow under seed disc
+    const rimGlow = ctx.createRadialGradient(0, 0, discRadius * 0.78, 0, 0, discRadius * 1.12);
+    rimGlow.addColorStop(0, 'rgba(20, 10, 4, 0.58)');
+    rimGlow.addColorStop(1, 'rgba(20, 10, 4, 0)');
+    ctx.fillStyle = rimGlow;
+    ctx.beginPath();
+    ctx.arc(0, 0, discRadius * 1.12, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Base dark-brown to near-black centre gradient with upper-left warmth
+    const centerGrad = ctx.createRadialGradient(
+      -discRadius * 0.22, -discRadius * 0.22, discRadius * 0.05,
+      0, 0, discRadius
+    );
+    centerGrad.addColorStop(0.0, '#1B100A');
+    centerGrad.addColorStop(0.45, '#120905');
+    centerGrad.addColorStop(0.82, '#2B160B');
+    centerGrad.addColorStop(1.0, '#462512');
+
+    ctx.fillStyle = centerGrad;
+    ctx.beginPath();
+    ctx.arc(0, 0, discRadius, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Scale individual seeds cleanly to the disc size so all hundreds of seeds are clearly visible
+    const seedScale = Math.max(0.65, discRadius / 62);
+
+    spec.seeds.forEach((seed) => {
+      const r = (seed.rNorm + seed.wobbleR) * discRadius * 0.96;
+      const th = seed.theta + seed.wobbleTheta;
+      const sx = Math.cos(th) * r;
+      const sy = Math.sin(th) * r;
+      const sRad = seed.size * seedScale;
+
+      // Tiny shadow beneath each seed
+      ctx.fillStyle = 'rgba(8, 4, 2, 0.66)';
+      ctx.beginPath();
+      ctx.arc(sx + 0.6 * seedScale, sy + 0.7 * seedScale, sRad * 0.96, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Seed body: darker in core, richer golden-brown & bronze toward outer spirals
+      if (seed.rNorm > 0.70) {
+        ctx.fillStyle = seed.tone > 0.50 ? '#DC952B' : '#A8621B';
+      } else if (seed.rNorm > 0.35) {
+        ctx.fillStyle = seed.tone > 0.54 ? '#8E5019' : '#4E2A10';
+      } else {
+        ctx.fillStyle = seed.tone > 0.64 ? '#562E12' : '#261409';
+      }
+
+      ctx.beginPath();
+      ctx.arc(sx, sy, sRad, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Tiny upper-left highlight on seeds for raised texture
+      if (seed.rNorm > 0.25 && seed.tone > 0.32) {
+        ctx.fillStyle = 'rgba(255, 224, 140, 0.40)';
+        ctx.beginPath();
+        ctx.arc(sx - sRad * 0.28, sy - sRad * 0.28, sRad * 0.38, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+  }
+
+  // Render sunflower plant: longer thicker curved stem, ONLY ONE detailed leaf, optional bud & oversized bloom
+  function renderSunflower(opts) {
+    const {
+      baseX, baseY, topX, topY, ctrlX, ctrlY,
+      headRadius, headTilt, spec, time, phase,
+      hasBud, leafSide, isShadow, nightGlow, seedBase
+    } = opts;
+
+    ctx.save();
+
+    function pointOnStem(t) {
+      const inv = 1 - t;
+      return {
+        x: inv * inv * baseX + 2 * inv * t * ctrlX + t * t * topX,
+        y: inv * inv * baseY + 2 * inv * t * ctrlY + t * t * topY
+      };
+    }
+
+    // Longer, slightly thicker prominent green stem extending downwards with natural gentle curve
+    const stemWidth = Math.max(9.5, headRadius * 0.115);
+    ctx.beginPath();
+    ctx.moveTo(baseX, baseY);
+    ctx.quadraticCurveTo(ctrlX, ctrlY, topX, topY);
+    ctx.lineCap = 'round';
+
+    if (isShadow) {
+      ctx.lineWidth = stemWidth * 1.15;
+      ctx.strokeStyle = 'rgba(62, 20, 10, 0.24)';
+      ctx.stroke();
+    } else {
+      const stemGrad = ctx.createLinearGradient(baseX, baseY, topX, topY);
+      stemGrad.addColorStop(0.0, '#493822');
+      stemGrad.addColorStop(0.28, '#3B4826');
+      stemGrad.addColorStop(0.66, '#4D5E30');
+      stemGrad.addColorStop(1.0, '#5B6E38');
+      ctx.lineWidth = stemWidth;
+      ctx.strokeStyle = stemGrad;
+      ctx.stroke();
+
+      // Subtle vertical ridges & sunlight highlight along stem
+      ctx.strokeStyle = 'rgba(176, 190, 108, 0.26)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(baseX - stemWidth * 0.25, baseY);
+      ctx.quadraticCurveTo(ctrlX - stemWidth * 0.25, ctrlY, topX - stemWidth * 0.20, topY);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(24, 32, 12, 0.34)';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.moveTo(baseX + stemWidth * 0.26, baseY);
+      ctx.quadraticCurveTo(ctrlX + stemWidth * 0.26, ctrlY, topX + stemWidth * 0.22, topY);
+      ctx.stroke();
+    }
+
+    // ONLY ONE visible leaf attached to the main stem (all other leaves completely hidden)
+    const leafAnchor = pointOnStem(0.42);
+    const leafLen = headRadius * 1.48;
+    const leafWid = headRadius * 0.88;
+    const sway = Math.sin(time * 1.45 + phase) * 0.035;
+    const leafAngle = leafSide === 'left' ? (2.56 + sway) : (0.58 + sway);
+
+    ctx.save();
+    ctx.translate(leafAnchor.x, leafAnchor.y);
+    drawDetailedLeaf(
+      ctx,
+      leafLen,
+      leafWid,
+      leafAngle,
+      seedBase + 13.7,
+      isShadow
+    );
+    ctx.restore();
+
+    // Small unopened sunflower bud on upper-right side connected via curved side stem
+    if (hasBud) {
+      const budAnchor = pointOnStem(0.72);
+      ctx.save();
+      ctx.translate(budAnchor.x, budAnchor.y);
+      drawUnopenedBud(ctx, Math.max(0.85, headRadius / 72), time, isShadow);
+      ctx.restore();
+    }
+
+    // Warm golden night aura
+    if (!isShadow && nightGlow > 0.02) {
+      const aura = ctx.createRadialGradient(topX, topY, headRadius * 0.35, topX, topY, headRadius * 2.35);
+      aura.addColorStop(0, `rgba(255, 206, 105, ${0.24 * nightGlow})`);
+      aura.addColorStop(0.55, `rgba(232, 148, 42, ${0.09 * nightGlow})`);
+      aura.addColorStop(1, 'rgba(232, 148, 42, 0)');
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(topX, topY, headRadius * 2.35, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Oversized sunflower head
+    ctx.save();
+    ctx.translate(topX, topY);
+    ctx.rotate(headTilt);
+    drawDetailedFlowerHead(ctx, spec, headRadius, time, phase, isShadow);
+    ctx.restore();
+
+    ctx.restore();
+  }
+
+  function animate(now) {
+    const time = now * 0.001;
+    dayProgress += (targetDay - dayProgress) * 0.045;
+    const nightProgress = 1 - dayProgress;
+
+    ctx.clearRect(0, 0, width, height);
+
+    const isMobile = width < 768;
+    // Noticeably larger, dominant sunflower heads (slightly smaller than single-bloom so two fit harmoniously)
+    const baseRadius = isMobile
+      ? Math.min(width * 0.142, height * 0.105, 66)
+      : Math.min(width * 0.076, height * 0.125, 86);
+
+    const normX = pointer.active ? (pointer.x / width - 0.5) * 2 : 0;
+    const normY = pointer.active ? (pointer.y / height - 0.5) * 2 : 0;
+
+    const centerX = width * 0.5;
+    const stemBaseY = height + 22;
+
+    // Left / Primary Sunflower (with longer stem extending downward & single outward leaf)
+    const leftBaseX = centerX - (isMobile ? width * 0.17 : Math.min(185, width * 0.135));
+    const leftTopXNight = centerX - baseRadius * 0.94 + Math.sin(time * 1.1) * 6 + normX * 10;
+    const leftTopYNight = height * 0.37 + Math.cos(time * 0.95) * 5 + normY * 6;
+
+    const leftTopXDay = centerX - (isMobile ? width * 0.165 : Math.min(175, width * 0.125)) + Math.sin(time * 1.65) * 11 + normX * 14;
+    const leftTopYDay = height * 0.34 + Math.abs(Math.sin(time * 2.1)) * -8 + normY * 8;
+
+    const leftTopX = lerp(leftTopXNight, leftTopXDay, dayProgress);
+    const leftTopY = lerp(leftTopYNight, leftTopYDay, dayProgress);
+    const leftCtrlX = lerp(leftBaseX - 24, leftBaseX - 14, dayProgress);
+    const leftCtrlY = lerp(height * 0.68, height * 0.66, dayProgress);
+    const leftTilt = lerp(0.34 + Math.sin(time * 1.1) * 0.04, -0.08 + Math.sin(time * 1.8) * 0.07 + normX * 0.12, dayProgress);
+
+    // Right / Companion Sunflower (with longer stem, single outward leaf & upper-right unopened bud)
+    const rightBaseX = centerX + (isMobile ? width * 0.17 : Math.min(185, width * 0.135));
+    const rightTopXNight = centerX + baseRadius * 0.94 + Math.sin(time * 1.05 + 1.2) * 6 + normX * 10;
+    const rightTopYNight = height * 0.35 + Math.cos(time * 0.9 + 0.8) * 5 + normY * 6;
+
+    const rightTopXDay = centerX + (isMobile ? width * 0.155 : Math.min(160, width * 0.115)) + Math.sin(time * 1.55 + 1.4) * 11 + normX * 14;
+    const rightTopYDay = height * 0.29 + Math.abs(Math.cos(time * 2.0)) * -8 + normY * 8;
+
+    const rightTopX = lerp(rightTopXNight, rightTopXDay, dayProgress);
+    const rightTopY = lerp(rightTopYNight, rightTopYDay, dayProgress);
+    const rightCtrlX = lerp(rightBaseX + 26, rightBaseX + 18, dayProgress);
+    const rightCtrlY = lerp(height * 0.66, height * 0.64, dayProgress);
+    const rightTilt = lerp(-0.36 + Math.sin(time * 1.05) * 0.04, 0.11 + Math.cos(time * 1.75) * 0.07 + normX * 0.12, dayProgress);
+
+    // Natural sunlight coming from upper-left casts soft botanical shadows toward lower-right
+    if (dayProgress > 0.02) {
+      ctx.save();
+      ctx.globalAlpha = dayProgress * 0.88;
+      const shadowOffsetX = 30;
+      const shadowOffsetY = 40;
+
+      renderSunflower({
+        baseX: leftBaseX + shadowOffsetX * 0.55,
+        baseY: stemBaseY,
+        topX: leftTopX + shadowOffsetX,
+        topY: leftTopY + shadowOffsetY,
+        ctrlX: leftCtrlX + shadowOffsetX * 0.75,
+        ctrlY: leftCtrlY + shadowOffsetY * 0.65,
+        headRadius: baseRadius * 0.96,
+        headTilt: leftTilt + 0.04,
+        spec: primarySpec,
+        time,
+        phase: 0,
+        hasBud: false,
+        leafSide: 'left',
+        isShadow: true,
+        nightGlow: 0,
+        seedBase: 101
+      });
+
+      renderSunflower({
+        baseX: rightBaseX + shadowOffsetX * 0.55,
+        baseY: stemBaseY,
+        topX: rightTopX + shadowOffsetX,
+        topY: rightTopY + shadowOffsetY,
+        ctrlX: rightCtrlX + shadowOffsetX * 0.75,
+        ctrlY: rightCtrlY + shadowOffsetY * 0.65,
+        headRadius: baseRadius * 1.04,
+        headTilt: rightTilt + 0.04,
+        spec: companionSpec,
+        time,
+        phase: 1.7,
+        hasBud: true,
+        leafSide: 'right',
+        isShadow: true,
+        nightGlow: 0,
+        seedBase: 202
+      });
+      ctx.restore();
+    }
+
+    // Floating particles
+    particles.forEach((p) => {
+      p.y -= p.speedY * (p.isStar && nightProgress > 0.5 ? 0.15 : 1);
+      if (p.y < -0.04) p.y = 1.04;
+      const px = p.x * width + Math.sin(time * 0.8 + p.phase) * 14;
+      const py = p.y * height;
+      const twinkle = 0.45 + 0.55 * Math.sin(time * 2.1 + p.phase);
+
+      ctx.beginPath();
+      ctx.arc(px, py, p.r, 0, Math.PI * 2);
+      if (nightProgress > 0.5) {
+        ctx.fillStyle = p.isStar
+          ? `rgba(245, 240, 225, ${0.45 * twinkle * nightProgress})`
+          : `rgba(255, 210, 110, ${0.55 * twinkle * nightProgress})`;
+      } else {
+        ctx.fillStyle = `rgba(255, 244, 210, ${0.42 * twinkle * dayProgress})`;
+      }
+      ctx.fill();
+    });
+
+    // Main Sunflowers
+    renderSunflower({
+      baseX: leftBaseX,
+      baseY: stemBaseY,
+      topX: leftTopX,
+      topY: leftTopY,
+      ctrlX: leftCtrlX,
+      ctrlY: leftCtrlY,
+      headRadius: baseRadius * 0.96,
+      headTilt: leftTilt,
+      spec: primarySpec,
+      time,
+      phase: 0,
+      hasBud: false,
+      leafSide: 'left',
+      isShadow: false,
+      nightGlow: nightProgress,
+      seedBase: 101
+    });
+
+    renderSunflower({
+      baseX: rightBaseX,
+      baseY: stemBaseY,
+      topX: rightTopX,
+      topY: rightTopY,
+      ctrlX: rightCtrlX,
+      ctrlY: rightCtrlY,
+      headRadius: baseRadius * 1.04,
+      headTilt: rightTilt,
+      spec: companionSpec,
+      time,
+      phase: 1.7,
+      hasBud: true,
+      leafSide: 'right',
+      isShadow: false,
+      nightGlow: nightProgress,
+      seedBase: 202
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>
